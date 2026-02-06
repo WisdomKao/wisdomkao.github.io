@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blueprint Library | Wisdom Kao</title>
+    <!-- Fonts: Strictly 1 Bolder UI Font + 1 Handwriting Font -->
+    <link rel="preconnect" href="https://gs.jurieo.com/gemini/fonts-googleapis">
+    <link rel="preconnect" href="https://gs.jurieo.com/gemini/fonts-gstatic" crossorigin>
+    <link href="https://gs.jurieo.com/gemini/fonts-googleapis/css2?family=Space+Grotesk:wght@300;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP & Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #E5E5E5; 
+            --bg: #FFFFFF;
+            --text: #000000;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -0.04em; 
+            line-height: 0.85;
+        }
+
+        .marginalia {
+            font-family: 'Caveat', cursive;
+            color: var(--primary);
+            font-weight: 700;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(15px) rotate(-3deg);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            position: absolute;
+            z-index: 20;
+            white-space: normal;
+            max-width: 240px;
+            line-height: 1.2;
+        }
+
+        .marginalia.visible {
+            opacity: 1;
+            transform: translateY(0) rotate(-3deg);
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            z-index: 1;
+        }
+
+        #ui-overlay {
+            position: relative;
+            z-index: 10;
+        }
+
+        .act-section {
+            min-height: 300vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10vw;
+            pointer-events: none;
+        }
+
+        .act-content {
+            max-width: 900px; 
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .paper-texture {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.1;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+
+        .hud-keyword {
+            color: var(--primary);
+            font-weight: 700;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        .act-tag {
+            font-size: 0.65rem;
+            color: var(--bg);
+            background-color: var(--primary);
+            padding: 2px 10px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        .content-block {
+            border-left: 1px solid #000;
+            padding-left: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .sub-header {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        p, li {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Responsive placement adjustments */
+        @media (max-width: 768px) {
+            .marginalia {
+                max-width: 160px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paper-texture"></div>
+    <div id="canvas-container"></div>
+
+    <main id="ui-overlay">
+        <!-- ACT 1: FOUNDATION -->
+        <section class="act-section" id="act1">
+            <div class="act-content">
+                <span class="act-tag">01 / FOUNDATION</span>
+                <!-- Positioned specifically to not overlap the "Structural Identity" block -->
+                <div class="marginalia text-lg -top-24 left-10 md:-left-20" id="m1">
+                    "This library is my mind from the outside. Welcome."
+                </div>
+                <h1 class="text-6xl md:text-8xl mb-6">Structural<br>Identity</h1>
+                <p class="max-w-md italic mb-10 opacity-60 font-medium text-sm italic">"Analysis precedes creation."</p>
+                
+                <div class="content-block max-w-md">
+                    <span class="sub-header">I measure things.</span>
+                    <p class="mb-4">My personality isn't some abstract concept I discovered through journaling. It's scored. Openness: 87. Conscientiousness: 90. I know exactly why I obsess over details and why I can't stop looking for patterns in everything.</p>
+                    <p class="mb-4">You can't improve what you don't understand. So I started by understanding myself—the anxious parts, the perfectionist parts, all of it.</p>
+                    <p>People think this is weird. I think flying blind is weirder.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 2: MASTERY -->
+        <section class="act-section" id="act2">
+            <div class="act-content ml-auto text-right">
+                <span class="act-tag">02 / MASTERY</span>
+                <div class="marginalia text-lg -top-24 right-10 md:-right-10" id="m2">
+                    "Measure everything. Even when it's uncomfortable. Especially then."
+                </div>
+                <h1 class="text-6xl md:text-8xl mb-6">High<br>Frequency</h1>
+                <p class="max-w-md ml-auto italic mb-10 opacity-60 font-medium text-sm italic">"Engineered focus."</p>
+
+                <div class="content-block max-w-xl ml-auto text-left">
+                    <span class="sub-header text-right">The Mechanics of Focus</span>
+                    <p class="mb-6 text-right">120 beats per minute. That's how fast my rope moves when I'm competing. Also how my brain feels when I'm building something real.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div>
+                            <span class="sub-header">VINFO AI Engine</span>
+                            <p class="text-xs mb-2">Neural network trained on 10 million verified sources. It doesn't just say something's false—it shows you why, with citations. Gets smarter every time someone uses it.</p>
+                            <span class="sub-header mt-4">Impact Metric</span>
+                            <p class="text-xs">100,000+ fact-checks. 40 schools. One teenager who didn't share fake news because our algorithm caught it first.</p>
+                        </div>
+                        <div class="border-l border-black/10 pl-4">
+                            <span class="sub-header">Strategy Track</span>
+                            <ul class="text-xs space-y-3">
+                                <li><strong>CLSA (2025):</strong> Storytelling with spreadsheets. Executives making billion-dollar bets. Realized strategy is storytelling backed by numbers.</li>
+                                <li><strong>HKMA (2024):</strong> Stress-testing banks. Learning that "stable" is more fragile than it looks. Central banks know this.</li>
+                                <li><strong>Hang Seng (2024):</strong> Real traders reading my research. Analysis with skin in the game. Learning to defend my work.</li>
+                                <li><strong>AIA (2023):</strong> Mortality risk and Python scripts. Efficiency wins. Actuarial science is organized pessimism.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 3: SYNTHESIS -->
+        <section class="act-section" id="act3">
+            <div class="act-content">
+                <span class="act-tag">03 / SYNTHESIS</span>
+                <!-- Offset to the left to clear the central block -->
+                <div class="marginalia text-lg -top-20 left-0 md:-left-32" id="m3">
+                    "Logic and emotion aren't opposites. They work together if you let them."
+                </div>
+                <h1 class="text-6xl md:text-8xl mb-6">The<br>System</h1>
+                <p class="max-w-md italic mb-10 opacity-60 font-medium text-sm italic">"Radical optimization."</p>
+
+                <div class="content-block max-w-md">
+                    <span class="sub-header">Quarterly Loops</span>
+                    <p class="mb-4">I work in 12-week cycles. New quarter, new goals, new experiments. At the end, I review what worked and what was just me lying to myself about being productive.</p>
+                    
+                    <span class="sub-header mt-8">The Estonia Constraint</span>
+                    <p class="mb-4">Backpacking with 50% battery. No charger. No backup. It taught me that when you can't rely on unlimited resources, you figure things out fast.</p>
+                    <p>Now I pack three cables. But I tested the limit first.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 4: VISION -->
+        <section class="act-section" id="act4">
+            <div class="act-content text-center mx-auto max-w-6xl">
+                <span class="act-tag">04 / VISION</span>
+                
+                <!-- Positioned in Act 4 whitespace -->
+                <div class="marginalia text-lg top-0 left-0 text-left" id="m4">
+                    "Work-life balance is a myth. Work-life integration is real."
+                </div>
+                
+                <h1 class="text-7xl md:text-[10rem] mb-10">Horizon</h1>
+                <p class="max-w-md mx-auto italic mb-10 opacity-60 font-medium text-sm italic">"The horizon."</p>
+                
+                <div class="max-w-2xl mx-auto">
+                    <p class="text-lg md:text-xl leading-normal mb-10">
+                        Finance. Psychology. Neuroscience. Math. Computer Science. Field boundaries are the ceiling. I want to connect them to help people understand complex things clearly.
+                    </p>
+                    
+                    <div class="border-t border-black pt-8 mt-8">
+                        <span class="sub-header mb-4">Why I'm doing this</span>
+                        <p class="text-sm leading-relaxed opacity-80 mb-8">
+                            Most people are told they can't understand "hard" subjects. Finance is for business majors. Science is for geniuses. Math is for people who "get it." That's bullshit.
+                        </p>
+                        <p class="font-bold text-lg">Because the ceiling is a lie.</p>
+                    </div>
+                    
+                    <div class="mt-16 pt-16 border-t border-black/5 opacity-40">
+                        <p class="text-xs uppercase tracking-widest">I use data to get better at what I do. I design things that matter.</p>
+                        <p class="text-xs mt-2 uppercase tracking-widest">This is just the beginning.</p>
+                    </div>
+                </div>
+
+                <div class="marginalia text-lg bottom-10 right-0 text-right" id="m5">
+                    "Every project teaches something. Even the ones that fail. Especially those."
+                </div>
+            </div>
+            <div style="height: 100vh;"></div>
+        </section>
+    </main>
+
+    <script>
+        // --- CONFIG & STATE ---
+        let scene, camera, renderer, clock;
+        let libraryGroup, deskGroup, actAssets, stars, floorGrid, ceilingGrid;
+
+        const colors = {
+            black: 0x000000,
+            gray: 0xEEEEEE,
+            white: 0xFFFFFF
+        };
+
+        // --- UTILS ---
+        function createLineBox(w, h, d, color = colors.black, opacity = 1.0) {
+            const geo = new THREE.BoxGeometry(w, h, d);
+            const edges = new THREE.EdgesGeometry(geo);
+            return new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+        }
+
+        // --- THREE.JS ---
+        function initThree() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(colors.white);
+            
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 2000);
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            clock = new THREE.Clock();
+            
+            floorGrid = new THREE.GridHelper(300, 150, colors.gray, colors.gray);
+            floorGrid.position.y = -5;
+            scene.add(floorGrid);
+
+            ceilingGrid = new THREE.GridHelper(300, 150, colors.gray, colors.gray);
+            ceilingGrid.position.y = 20;
+            scene.add(ceilingGrid);
+
+            createArchitecturalLibrary();
+            createDesk();
+            createActiveAssets();
+            createStars();
+
+            camera.position.set(0, 4, 18);
+            animate();
+        }
+
+        function createArchitecturalLibrary() {
+            libraryGroup = new THREE.Group();
+            const radius = 35;
+            const count = 30;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (i / count) * Math.PI * 2;
+                const shelf = new THREE.Group();
+                const frame = createLineBox(5, 15, 1.2, colors.black, 0.15);
+                shelf.add(frame);
+                
+                for (let h = -6; h <= 6; h += 2) {
+                    const shelfPlate = createLineBox(4.8, 0.05, 1.1, colors.black, 0.1);
+                    shelfPlate.position.y = h;
+                    shelf.add(shelfPlate);
+                }
+
+                shelf.position.set(Math.cos(angle) * radius, 3, Math.sin(angle) * radius);
+                shelf.lookAt(0, 3, 0);
+                libraryGroup.add(shelf);
+            }
+            scene.add(libraryGroup);
+        }
+
+        function createDesk() {
+            deskGroup = new THREE.Group();
+            const top = createLineBox(6, 0.1, 3, colors.black, 1.0);
+            const legs = [ [-2.5, 1.2], [2.5, 1.2], [-2.5, -1.2], [2.5, -1.2] ];
+            legs.forEach(l => {
+                const leg = createLineBox(0.08, 4, 0.08, colors.black, 0.4);
+                leg.position.set(l[0], -2, l[1]);
+                deskGroup.add(leg);
+            });
+            deskGroup.add(top);
+            deskGroup.position.y = -1;
+            scene.add(deskGroup);
+        }
+
+        function createActiveAssets() {
+            actAssets = new THREE.Group();
+            const scores = [5, 4, 6, 3, 5];
+            scores.forEach((s, i) => {
+                const p = createLineBox(1.2, s, 1.2, colors.black, 0.8);
+                p.position.set((i - 2) * 3, s/2 - 5, 8);
+                actAssets.add(p);
+            });
+            const vGeo = new THREE.IcosahedronGeometry(2.5, 2);
+            const vEdges = new THREE.EdgesGeometry(vGeo);
+            const vinfo = new THREE.LineSegments(vEdges, new THREE.LineBasicMaterial({ color: colors.black, transparent: true, opacity: 0.3 }));
+            vinfo.position.set(15, 6, -10);
+            actAssets.add(vinfo);
+            scene.add(actAssets);
+        }
+
+        function createStars() {
+            const geo = new THREE.BufferGeometry();
+            const pos = [];
+            for (let i = 0; i < 4000; i++) {
+                pos.push(THREE.MathUtils.randFloatSpread(400));
+                pos.push(THREE.MathUtils.randFloatSpread(400));
+                pos.push(THREE.MathUtils.randFloatSpread(400));
+            }
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+            const mat = new THREE.PointsMaterial({ color: 0x000000, size: 0.05, transparent: true, opacity: 0 });
+            stars = new THREE.Points(geo, mat);
+            scene.add(stars);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (libraryGroup) libraryGroup.rotation.y += 0.00015;
+            if (actAssets && actAssets.children[5]) actAssets.children[5].rotation.y += 0.005; 
+            renderer.render(scene, camera);
+        }
+
+        function initScroll() {
+            gsap.registerPlugin(ScrollTrigger);
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.5
+                }
+            });
+
+            tl.to(camera.position, { x: 15, y: 6, z: 15, duration: 5 });
+            tl.to(camera.position, { x: -15, y: 10, z: 12, duration: 5 });
+            tl.to(camera.position, { x: 0, y: 45, z: 25, duration: 6 })
+              .to(camera.rotation, { x: -Math.PI/2, duration: 6 }, "<");
+
+            tl.to(stars.material, { opacity: 0.8, duration: 4 });
+
+            document.querySelectorAll('.marginalia').forEach(m => {
+                ScrollTrigger.create({
+                    trigger: m, start: "top 85%",
+                    onEnter: () => m.classList.add('visible'),
+                    onLeaveBack: () => m.classList.remove('visible')
+                });
+            });
+        }
+
+        window.addEventListener('load', () => {
+            initThree();
+            initScroll();
+        });
+
+        window.addEventListener('resize', () => {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
